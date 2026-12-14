@@ -11,7 +11,7 @@ The flow is **website form → `submit-enquiry.php` → Apps Script web app → 
 
 3. Open **Extensions → Apps Script** from that spreadsheet. Replace the editor contents with [`google-apps-script.gs`](google-apps-script.gs) and save.
 4. Run `initialSetup()` once and approve access. It stores the active spreadsheet ID in Apps Script properties as `SPREADSHEET_ID`.
-5. In **Project Settings → Script Properties**, add `GOOGLE_FORM_SECRET` with a private random value of at least 32 characters. This must exactly match the PHP config value.
+5. In **Project Settings → Script Properties**, add `PRESTIGE_ENQUIRY_SECRET`. Use the exact value already set as `google_apps_script_secret` in `config.local.php`. This is a private PHP-to-Apps-Script key for the custom website form; it is not a Google Forms setting. The script still accepts the older `GOOGLE_FORM_SECRET` property as a fallback.
 6. Deploy as a **Web app**, choose **Execute as: Me** and **Who has access: Anyone**, authorize, then copy the `/exec` URL. After later code changes, deploy a new version.
 
 ## Configure PHP
@@ -32,4 +32,4 @@ The spreadsheet ID is the part of its URL between `/d/` and `/edit`. Keep `confi
 
 Open the site through Apache, not as a `file://` page, submit an enquiry, and check that a new row appears in `Sheet1`. A success popup appears only after Apps Script confirms the write. If configuration, access, or a recognized sheet header is missing, the form reports an error instead of showing false success.
 
-To troubleshoot, open the Apps Script **Executions** page. Confirm `initialSetup()` completed, `GOOGLE_FORM_SECRET` matches `google_apps_script_secret` in `config.local.php`, deployment access is **Anyone**, and the deployed version contains the latest code. The Apps Script must be bound to the intended sheet, and the `SPREADSHEET_ID` saved by `initialSetup()` must match the ID in `config.local.php`. Visiting the `/exec` URL should show **“Prestige enquiry endpoint is ready.”**; a different message means the deployed version is stale.
+To troubleshoot, open the Apps Script **Executions** page. Confirm `initialSetup()` completed, `PRESTIGE_ENQUIRY_SECRET` matches `google_apps_script_secret` in `config.local.php`, deployment access is **Anyone**, and the deployed version contains the latest code. The Apps Script must be bound to the intended sheet, and the `SPREADSHEET_ID` saved by `initialSetup()` must match the ID in `config.local.php`. Visiting the `/exec` URL should show **“Prestige enquiry endpoint is ready.”**; a different message means the deployed version is stale.

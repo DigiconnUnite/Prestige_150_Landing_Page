@@ -26,7 +26,8 @@ function doPost(event) {
 
   try {
     const fields = event && event.parameter ? event.parameter : {};
-    const expectedSecret = scriptProperties.getProperty("GOOGLE_FORM_SECRET");
+    const expectedSecret = scriptProperties.getProperty("PRESTIGE_ENQUIRY_SECRET")
+      || scriptProperties.getProperty("GOOGLE_FORM_SECRET");
     if (!expectedSecret || fields.secret !== expectedSecret) {
       return jsonOutput_({ result: "error", error: "Unauthorized request." });
     }
