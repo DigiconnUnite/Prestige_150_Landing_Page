@@ -1,0 +1,35 @@
+# Google Sheets enquiry integration
+
+The flow is **website form → `submit-enquiry.php` → Apps Script web app → Google Sheet**. The browser never receives the shared secret. PHP validates the enquiry and reports success only after Apps Script confirms the destination spreadsheet, tab, and written row.
+
+## Configure the Google Sheet
+
+1. Create a spreadsheet in Drive and keep its worksheet tab named `Sheet1`.
+2. Add these headings to row 1 to match the fields sent by `submit-enquiry.php` (the receiver also recognizes `Timestamp` and `Mobile Number` as alternatives):
+
+   `Received At` | `Name` | `Phone` | `Email` | `Interest` | `Message` | `Consent` | `Consent Recorded At` | `Source` | `Page URL`
+
+3. Open **Extensions → Apps Script** from that spreadsheet. Replace the editor contents with [`google-apps-script.gs`](google-apps-script.gs) and save.
+4. Run `initialSetup()` once and approve access. It stores the active spreadsheet ID in Apps Script properties as `SPREADSHEET_ID`.
+5. In **Project Settings → Script Properties**, add `GOOGLE_FORM_SECRET` with a private random value of at least 32 characters. This must exactly match the PHP config value.
+6. Deploy as a **Web app**, choose **Execute as: Me** and **Who has access: Anyone**, authorize, then copy the `/exec` URL. After later code changes, deploy a new version.
+
+## Configure PHP
+
+Set these values in `config.local.php` (or the matching server environment variables):
+
+```php
+return [
+    'google_spreadsheet_id' => 'YOUR_SPREADSHEET_ID',
+    'google_apps_script_url' => 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec',
+    'google_apps_script_secret' => 'THE_SAME_PRIVATE_SECRET',
+];
+```
+
+The spreadsheet ID is the part of its URL between `/d/` and `/edit`. Keep `config.local.php` private and do not commit it. PHP needs the cURL extension enabled.
+
+## Confirm the connection
+
+Open the site through Apache, not as a `file://` page, submit an enquiry, and check that a new row appears in `Sheet1`. A success popup appears only after Apps Script confirms the write. If configuration, access, or a recognized sheet header is missing, the form reports an error instead of showing false success.
+
+To troubleshoot, open the Apps Script **Executions** page. Confirm `initialSetup()` completed, `GOOGLE_FORM_SECRET` matches `google_apps_script_secret` in `config.local.php`, deployment access is **Anyone**, and the deployed version contains the latest code. The Apps Script must be bound to the intended sheet, and the `SPREADSHEET_ID` saved by `initialSetup()` must match the ID in `config.local.php`. Visiting the `/exec` URL should show **“Prestige enquiry endpoint is ready.”**; a different message means the deployed version is stale.
