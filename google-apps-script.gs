@@ -51,7 +51,7 @@ function doPost(event) {
     const message = String(fields.message || fields.Message || "");
     if (
       !name || !/^[0-9+\s().-]{8,20}$/.test(phone) ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ||
       !interest || fields.Consent !== "Yes"
     ) {
       return jsonOutput_({ result: "error", error: "Required fields or consent are missing." });
@@ -74,7 +74,6 @@ function doPost(event) {
       "received at": receivedAt,
       "timestamp": receivedAt,
       "name": name,
-      "country code": String(fields["Country Code"] || ""),
       "phone": phone,
       "phone number": phone,
       "mobile number": phone,

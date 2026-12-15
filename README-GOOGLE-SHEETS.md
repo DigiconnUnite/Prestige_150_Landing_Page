@@ -26,10 +26,12 @@ return [
 ];
 ```
 
-The spreadsheet ID is the part of its URL between `/d/` and `/edit`. Keep `config.local.php` private and do not commit it. PHP needs the cURL extension enabled.
+The spreadsheet ID is the part of its URL between `/d/` and `/edit`. Keep `config.local.php` private and do not commit it. PHP needs the cURL extension enabled. Use a long, random `google_apps_script_secret` that is separate from the spreadsheet ID, and set the same value as `PRESTIGE_ENQUIRY_SECRET` in Apps Script Script Properties. Rotate both values together during a maintenance window.
 
 ## Confirm the connection
 
 Open the site through Apache, not as a `file://` page, submit an enquiry, and check that a new row appears in `Sheet1`. A success popup appears only after Apps Script confirms the write. If configuration, access, or a recognized sheet header is missing, the form reports an error instead of showing false success.
+
+For production, copy the site files to an HTTPS-enabled Apache host with PHP 8+, cURL, and `mbstring`; provision `config.local.php` on the server (it is intentionally ignored by Git) or set `GOOGLE_SPREADSHEET_ID`, `GOOGLE_SCRIPT_URL`, and `GOOGLE_FORM_SECRET` as server environment variables. Make sure the host allows the included `.htaccess` rules. Deploy the latest `google-apps-script.gs` as a new Apps Script web-app version after changing it, and verify a test enquiry appears in the intended sheet before directing visitors to the production site. Do not deploy the development `.git` directory or local configuration.
 
 To troubleshoot, open the Apps Script **Executions** page. Confirm `initialSetup()` completed, `PRESTIGE_ENQUIRY_SECRET` matches `google_apps_script_secret` in `config.local.php`, deployment access is **Anyone**, and the deployed version contains the latest code. The Apps Script must be bound to the intended sheet, and the `SPREADSHEET_ID` saved by `initialSetup()` must match the ID in `config.local.php`. Visiting the `/exec` URL should show **“Prestige enquiry endpoint is ready.”**; a different message means the deployed version is stale.

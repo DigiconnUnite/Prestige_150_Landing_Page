@@ -72,11 +72,13 @@ if (field($lead, 'website') !== '') {
 
 $name = field($lead, 'name', 120);
 $phone = field($lead, 'phone', 24);
+$phoneDigits = preg_replace('/\D/', '', $phone) ?? '';
 $email = field($lead, 'email', 254);
 $interest = field($lead, 'interest', 80);
 $message = field($lead, 'message');
-if ($name === '' || !preg_match('/^[0-9+\s()-]{8,20}$/', $phone)
-    || !preg_match('/^[^\s@]+@[^\s@]+\.[^\s@]+$/', $email)
+if ($name === '' || !preg_match('/^[0-9+\s().-]{8,20}$/', $phone)
+    || strlen($phoneDigits) < 8
+    || ($email !== '' && !preg_match('/^[^\s@]+@[^\s@]+\.[^\s@]+$/', $email))
     || $interest === '' || ($lead['consent'] ?? null) !== true) {
     fail(400, 'Required fields or consent are missing.');
 }
@@ -111,6 +113,8 @@ curl_setopt_array($curl, [
     CURLOPT_MAXREDIRS => 5,
     CURLOPT_CONNECTTIMEOUT => 8,
     CURLOPT_TIMEOUT => 20,
+    CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
+    CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS,
     CURLOPT_PROXY => '',
     CURLOPT_HTTPHEADER => ['Content-Type: application/x-www-form-urlencoded; charset=utf-8'],
 ]);

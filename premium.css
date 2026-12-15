@@ -41,16 +41,16 @@ h2 {
     font-size: clamp(30px, 3.6vw, 46px)
 }
 
-.lb {
+.section-label {
     letter-spacing: .28em;
     font-size: 10px
 }
 
-.sec {
+.section {
     padding-block: clamp(64px, 8vw, 110px)
 }
 
-.hr {
+.section-divider {
     border: 0;
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--gold-dim), transparent)
@@ -60,15 +60,15 @@ h2 {
 /* cards */
 
 .hero-enquiry-card,
-.glass a,
-.pr>div,
-.pj,
-.sc2,
-.st,
-.cs,
-.lc .cr>div,
+.hero-highlights a,
+.feature-grid>div,
+.pricing-card,
+.feature-panel,
+.project-statistics,
+.consultation-banner,
+.location-connectivity .connectivity-card>div,
 .legal-card,
-.fb>div {
+.overview-facts>div {
     background: var(--glass);
     border: 1px solid var(--ln);
     box-shadow: var(--shadow);
@@ -92,53 +92,53 @@ h2 {
     background: linear-gradient(90deg, transparent, var(--gold2), transparent)
 }
 
-.pr>div:hover,
-.pj:hover,
-.sc2:hover,
-.glass a:hover,
-.lc .cr>div:hover {
+.feature-grid>div:hover,
+.pricing-card:hover,
+.feature-panel:hover,
+.hero-highlights a:hover,
+.location-connectivity .connectivity-card>div:hover {
     transform: translateY(-5px);
     border-color: rgba(236, 208, 142, .55);
     box-shadow: 0 36px 70px -28px rgba(0, 0, 0, .95), 0 0 0 1px rgba(212, 168, 83, .12)
 }
 
-.pr>div svg.i {
+.feature-grid>div svg.icon {
     color: var(--gold2)
 }
 
-.pr .n,
-.cr .n {
+.feature-grid .item-number,
+.connectivity-card .item-number {
     font-family: var(--fd);
     color: var(--gold);
     opacity: .8
 }
 
-.st {
+.project-statistics {
     border-radius: 22px
 }
 
-.st b {
+.project-statistics b {
     font-family: var(--fd);
     color: var(--gold2)
 }
 
-.cs {
+.consultation-banner {
     padding: clamp(28px, 4vw, 56px);
     background: linear-gradient(135deg, rgba(32, 27, 18, .9), rgba(8, 8, 7, .95)), var(--cd);
     border-color: rgba(212, 168, 83, .3)
 }
 
-.gt {
+.gallery-item {
     border-radius: 16px;
     border: 1px solid var(--ln);
     overflow: hidden
 }
 
-.gt:hover {
+.gallery-item:hover {
     border-color: var(--gold2)
 }
 
-.mpw iframe {
+.map-wrapper iframe {
     filter: grayscale(.55) invert(.92) contrast(.9) hue-rotate(180deg)
 }
 
@@ -168,23 +168,6 @@ select.form-field option {
     background: #12100d;
     color: var(--tx)
 }
-
-.phone-field-group {
-    display: grid;
-    grid-template-columns: minmax(84px, 92px) minmax(0, 1fr);
-    gap: 8px;
-    min-width: 0
-}
-
-.phone-field-group .country-code-select {
-    padding-inline: 10px
-}
-
-.phone-field-group .form-field {
-    width: 100%;
-    min-width: 0
-}
-
 
 /* contact-consent */
 
@@ -240,7 +223,7 @@ select.form-field option {
 
 .contact-consent a,
 .legal-links a,
-.dsc a {
+.broker-disclosure a {
     color: var(--gold2);
     text-decoration: underline;
     text-underline-offset: 3px
@@ -264,7 +247,7 @@ footer h5 {
     letter-spacing: .04em
 }
 
-.dsc {
+.broker-disclosure {
     font-size: 11.5px;
     line-height: 1.75;
     color: #8d877b;
@@ -272,7 +255,7 @@ footer h5 {
     padding-top: 22px
 }
 
-.fbar {
+.footer-bottom {
     display: flex;
     flex-wrap: wrap;
     gap: 12px 28px;
@@ -304,7 +287,7 @@ footer h5 {
 }
 
 @media(min-width:861px) {
-    .fbar {
+    .footer-bottom {
         padding-bottom: 30px
     }
 }
@@ -312,12 +295,12 @@ footer h5 {
 
 /* modal + legal */
 
-.mdl {
+.modal {
     background: rgba(3, 3, 4, .82);
     backdrop-filter: blur(10px)
 }
 
-.mdl-p {
+.modal-panel {
     background: linear-gradient(160deg, #17140f, #0a0908);
     border: 1px solid rgba(212, 168, 83, .3);
     border-radius: 24px;
@@ -342,14 +325,9 @@ footer h5 {
     line-height: 1.75
 }
 
-.mb {
+.mobile-action-bar {
     background: rgba(8, 8, 9, .88);
     backdrop-filter: blur(16px);
     border-top: 1px solid var(--ln)
 }
 
-@media(max-width:560px) {
-    .phone-field-group {
-        grid-template-columns: 84px 1fr
-    }
-}
