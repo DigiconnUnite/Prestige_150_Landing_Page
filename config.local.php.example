@@ -1,0 +1,16 @@
+<?php
+/**
+ * Example local Google Apps Script connection settings.
+ * Copy this file to config.local.php and replace every placeholder.
+ * Keep config.local.php private; it is ignored by Git and blocked by .htaccess.
+ */
+return [
+    // Spreadsheet ID is the value between /d/ and /edit in its URL.
+    'google_spreadsheet_id' => 'YOUR_SPREADSHEET_ID',
+
+    // Apps Script Web App deployment URL ending in /exec.
+    'google_apps_script_url' => 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec',
+
+    // Use the same long, random value as PRESTIGE_ENQUIRY_SECRET in Apps Script.
+    'google_apps_script_secret' => 'REPLACE_WITH_A_LONG_RANDOM_SECRET',
+];
