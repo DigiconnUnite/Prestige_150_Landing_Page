@@ -16,7 +16,7 @@ The flow is **website form → `submit-enquiry.php` → Apps Script web app → 
 
 ## Configure PHP
 
-Set these values in `config.local.php` (or the matching server environment variables):
+Copy `config.local.php.example` to `config.local.php`, then replace its placeholders with your values. The example file is safe to commit; `config.local.php` is ignored by Git. You can also set the matching server environment variables:
 
 ```php
 return [
