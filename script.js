@@ -96,7 +96,7 @@ const bindForm = (f) => {
             name.length > 0 &&
             /^[0-9+\s().-]{8,20}$/.test(phone) &&
             phoneDigits.length >= 8 &&
-            (!email || /^\S+@\S+\.\S+$/.test(email)) &&
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) &&
             interest.length > 0 &&
             consent;
 
@@ -109,7 +109,7 @@ const bindForm = (f) => {
 
         if (!valid) {
             showStatus(
-                "Please enter your name, a valid mobile number, select your interest, and tick the authorization box.",
+                "Please enter your name, a valid mobile number and email, select your interest, and tick the authorization box.",
                 "err",
             );
             return;
