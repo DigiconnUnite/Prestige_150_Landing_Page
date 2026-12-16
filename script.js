@@ -3,9 +3,13 @@ const $ = (s) => document.querySelector(s),
     nv = $("#nv"),
     bg = $("#bg");
 
-const links = [...nv.querySelectorAll("a")].filter((a) =>
-    (a.getAttribute("href") || "").startsWith("#")
-),
+// Only track section links in the primary navigation. Utility links such as
+// the mobile "Enquire Now" action point to elements inside a section and
+// would otherwise keep overriding the active section while scrolling.
+const links = [...nv.querySelectorAll("ul > li:not(.nav-mobile-actions) > a")].filter((a) => {
+        const href = a.getAttribute("href") || "";
+        return href.startsWith("#") && $(href);
+    }),
     secs = links.map((a) => $(a.getAttribute("href")));
 
 const setOn = (i) =>

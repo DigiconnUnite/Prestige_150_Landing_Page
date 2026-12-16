@@ -320,7 +320,7 @@ h2 {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 8px;
+    bottom: 5px;
     height: 2.5px;
     background: var(--gold2);
     transform: scaleX(0);
