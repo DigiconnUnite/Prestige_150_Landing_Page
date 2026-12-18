@@ -591,33 +591,6 @@ select.form-field option {
     resize: vertical;
 }
 
-.contact-consent {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 10.8px;
-    line-height: 1.48;
-    color: var(--mu);
-    cursor: pointer;
-    user-select: none;
-}
-
-.contact-consent input[type="checkbox"] {
-    width: 15px;
-    height: 15px;
-    margin-top: 2px;
-    flex: none;
-    accent-color: var(--gold);
-    cursor: pointer;
-    border-radius: 4px;
-}
-
-.contact-consent a {
-    color: var(--gold2);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-
 .form-status {
     font-size: 12px;
     min-height: 16px;
@@ -1690,7 +1663,6 @@ select.form-field option {
 .overview-control:focus-visible,
 .overview-pagination button:focus-visible,
 .form-field:focus-visible,
-.contact-consent input:focus-visible,
 a:focus-visible {
     outline: 2px solid var(--gold2);
     outline-offset: 3px;
@@ -2879,11 +2851,6 @@ html.modal-open .site-header {
     resize: none;
 }
 
-.modal-form .contact-consent {
-    font-size: 10.5px;
-    line-height: 1.44;
-}
-
 .modal-form .button {
     width: 100%;
     justify-content: space-between;
@@ -3502,10 +3469,6 @@ html.modal-open .site-header {
         height: 76px;
         min-height: 76px;
     }
-    .modal-panel.modal-panel--enquiry .contact-consent {
-        max-height: 52px;
-        overflow-y: auto;
-    }
     .modal-panel.modal-panel--enquiry .modal-form .button {
         min-height: 48px;
     }
@@ -3890,6 +3853,289 @@ html.modal-open .site-header {
     .nearby-distance,
     .nearby-travel-time {
         flex: none;
+    }
+}
+
+
+/* ===== FLOATING QUICK ACTION BUTTON ===== */
+
+.quick-actions {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 58;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    gap: 12px;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+}
+
+html.menu-open .quick-actions,
+html.modal-open .quick-actions {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(12px);
+}
+
+.quick-actions-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    pointer-events: none;
+    visibility: hidden;
+    transition: visibility 0.24s ease;
+}
+
+.quick-actions.is-open .quick-actions-menu {
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.quick-action-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    width: 176px;
+    height: 54px;
+    padding: 7px 14px 7px 7px;
+    border-radius: 15px;
+    border: 1px solid rgba(217, 174, 95, 0.52);
+    background: linear-gradient(145deg, rgba(24, 21, 16, 0.97), rgba(10, 10, 11, 0.98));
+    color: var(--tx);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(244, 218, 155, 0.18);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    text-decoration: none;
+    opacity: 0;
+    transform: translateX(14px) scale(0.96);
+    transform-origin: bottom center;
+    transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.quick-actions.is-open .quick-action-item {
+    opacity: 1;
+    transform: none;
+}
+
+.quick-actions.is-open .quick-action-item--call {
+    transition-delay: 0.10s;
+}
+
+.quick-actions.is-open .quick-action-item--whatsapp {
+    transition-delay: 0.06s;
+}
+
+.quick-actions.is-open .quick-action-item--enquire {
+    transition-delay: 0.02s;
+}
+
+.quick-actions.is-open .quick-action-item:hover {
+    transform: translateX(-4px);
+    background: linear-gradient(145deg, rgba(35, 29, 20, 0.98), rgba(13, 12, 11, 0.99));
+    border-color: var(--gold2);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.86), 0 0 22px rgba(217, 174, 95, 0.28);
+}
+
+.quick-action-item--whatsapp:hover {
+    border-color: #4ade80;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.86), 0 0 22px rgba(37, 211, 102, 0.22);
+}
+
+.quick-action-item:focus-visible,
+.quick-actions-toggle:focus-visible {
+    outline: 2px solid var(--gold2);
+    outline-offset: 3px;
+}
+
+.quick-action-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+}
+
+.quick-action-label {
+    flex: 1;
+    color: var(--tx);
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    white-space: nowrap;
+}
+
+.quick-action-item--call .quick-action-icon {
+    background: linear-gradient(145deg, rgba(217, 174, 95, 0.22), rgba(182, 129, 52, 0.08));
+    color: var(--gold2);
+}
+
+.quick-action-item--whatsapp .quick-action-icon {
+    background: linear-gradient(145deg, rgba(37, 211, 102, 0.18), rgba(18, 140, 126, 0.08));
+    color: #25d366;
+}
+
+.quick-action-item--enquire .quick-action-icon {
+    background: linear-gradient(145deg, #f3d794, #d9ae5f);
+    color: #100c06;
+}
+
+.quick-action-item--whatsapp .quick-action-icon svg.icon {
+    fill: currentColor;
+    stroke: none;
+    width: 35px;
+    height: 35px;
+}
+
+.quick-action-item--call .quick-action-icon svg.icon {
+    width: 30px;
+    height: 30px;
+    stroke-width: 1.8;
+    fill: currentColor;
+}
+
+.quick-action-item--enquire .quick-action-icon svg.icon {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
+.quick-actions-toggle {
+    pointer-events: auto;
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    padding: 6px;
+    border-radius: 16px;
+    border: 1px solid rgba(244, 218, 155, 0.68);
+    background: linear-gradient(145deg, rgba(31, 25, 16, 0.96), rgba(10, 10, 11, 0.97));
+    color: var(--tx);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.72), 0 0 24px rgba(217, 174, 95, 0.24), inset 0 1px 0 rgba(244, 218, 155, 0.3);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    cursor: pointer;
+    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s, box-shadow 0.24s, background 0.24s;
+}
+
+.quick-actions-toggle::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 16px;
+    border: 1px solid rgba(217, 174, 95, 0.42);
+    opacity: 0;
+    pointer-events: none;
+    animation: qaPulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.quick-actions.is-open .quick-actions-toggle::before {
+    display: none;
+    animation: none;
+    opacity: 0;
+}
+
+@keyframes qaPulse {
+    0% {
+        transform: scale(0.96);
+        opacity: 0.68;
+    }
+    70%,
+    100% {
+        transform: scale(1.14);
+        opacity: 0;
+    }
+}
+
+.quick-actions-toggle:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold2);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.8), 0 0 30px rgba(217, 174, 95, 0.36), inset 0 1px 0 rgba(244, 218, 155, 0.42);
+}
+
+.quick-actions-orb {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: inline-grid;
+    place-items: center;
+    background: linear-gradient(135deg, #f3d794 0%, #d9ae5f 55%, #b68134 100%);
+    color: #100c06;
+    box-shadow: inset 0 1px 0 rgba(255, 250, 232, 0.55), 0 4px 12px rgba(0, 0, 0, 0.45);
+    flex: none;
+    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.quick-actions-orb::after {
+    content: "";
+    position: absolute;
+    top: 0px;
+    right: -2px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #25d366;
+    border: 2px solid #0d0c0a;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.quick-actions.is-open .quick-actions-orb::after {
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+.quick-actions-orb svg.icon {
+    width: 23px;
+    height: 23px;
+    stroke-width: 1.85;
+    fill: currentColor;
+}
+
+.qa-icon-close {
+    display: none;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.quick-actions.is-open .qa-icon-open {
+    display: none;
+}
+
+.quick-actions.is-open .qa-icon-close {
+    display: inline;
+}
+
+@media (max-width: 700px) {
+    .quick-actions {
+        right: 14px;
+        bottom: calc(74px + env(safe-area-inset-bottom));
+        gap: 10px;
+    }
+    .quick-actions-toggle::before {
+        inset: -4px;
+    }
+    .quick-actions-orb {
+        width: 44px;
+        height: 44px;
+    }
+    .quick-action-item {
+        width: 166px;
+        height: 52px;
+    }
+    .quick-action-icon {
+        width: 38px;
+        height: 38px;
+    }
+    .quick-action-label {
+        font-size: 12px;
     }
 }
 

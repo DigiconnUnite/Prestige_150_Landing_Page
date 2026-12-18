@@ -111,15 +111,12 @@ const bindForm = (f) => {
         const phoneDigits = phone.replace(/\D/g, "");
         const email = fieldValue("e");
         const interest = fieldValue("i");
-        const consentField = f.elements.namedItem("c");
-        const consent = Boolean(consentField && consentField.checked);
         const valid =
             name.length > 0 &&
             /^[0-9+\s().-]{8,20}$/.test(phone) &&
             phoneDigits.length >= 8 &&
             (!email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) &&
-            interest.length > 0 &&
-            consent;
+            interest.length > 0;
 
         const showStatus = (message, state) => {
             if (!status) return;
@@ -130,7 +127,7 @@ const bindForm = (f) => {
 
         if (!valid) {
             showStatus(
-                "Please enter your name, a valid mobile number, select your interest, and tick the authorization box.",
+                "Please enter your name, a valid mobile number, and select your interest.",
                 "err",
             );
             return;
@@ -150,7 +147,6 @@ const bindForm = (f) => {
                     email,
                     interest,
                     message: fieldValue("m"),
-                    consent,
                     source: f.dataset.formSource || "popup",
                     configuration: fieldValue("cfg") || interest,
                     pageUrl: window.location.href,
@@ -327,7 +323,6 @@ const createHeroFormHTML = (button, cfg, source = "popup", interest = "") => {
     <div class="form-row form-row--identity"><input class="form-field" name="n" placeholder="Full Name" aria-label="Full Name" autocomplete="name"><input class="form-field" name="p" type="tel" inputmode="tel" placeholder="Mobile Number" aria-label="Mobile Number" autocomplete="tel"></div>
     <div class="form-row"><select class="form-field" name="i" aria-label="Interested In"><option value="">Interested In</option><option>2 BHK</option><option>3 BHK</option><option>4 BHK</option><option>Site Visit</option></select><input class="form-field" name="e" type="email" placeholder="Email Address" aria-label="Email Address" autocomplete="email"></div>
     <textarea class="form-field" name="m" placeholder="Message (Optional)" aria-label="Message"></textarea>
-    <label class="contact-consent"><input type="checkbox" name="c"><span>I authorize project representatives to contact me via Call, SMS, Email or WhatsApp, even if my number is on DNC/NDNC. I have read the <a href="#" data-pop="privacy" data-w="wide">Privacy Policy</a> &amp; <a href="#" data-pop="disclaimer" data-w="wide">Disclaimer</a>.</span></label>
     <button class="button button--gold" type="submit"><span>${E(button)}</span><span class="arrow-icon">→</span></button><div class="form-status" role="status" aria-live="polite"></div></form>`;
 };
 
@@ -547,3 +542,46 @@ addEventListener("keydown", (e) => {
         }
     }
 });
+
+/* ---------- floating bottom-right quick action button (Call & WhatsApp) ---------- */
+(() => {
+    const qa = $("#qa");
+    const qaToggle = $("#qa-toggle");
+    const qaMenu = $("#qa-menu");
+    if (!qa || !qaToggle || !qaMenu) return;
+
+    const setQaOpen = (open) => {
+        qa.classList.toggle("is-open", open);
+        qaToggle.setAttribute("aria-expanded", String(open));
+        qaToggle.setAttribute(
+            "aria-label",
+            open ? "Close quick contact options" : "Open quick contact options",
+        );
+        qaMenu.setAttribute("aria-hidden", String(!open));
+    };
+
+    qaToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setQaOpen(!qa.classList.contains("is-open"));
+    });
+
+    qaMenu.addEventListener("click", (e) => {
+        if (e.target.closest(".quick-action-item")) {
+            setQaOpen(false);
+        }
+    });
+
+    document.addEventListener("click", (e) => {
+        if (!qa.classList.contains("is-open")) return;
+        if (!e.target.closest("#qa")) {
+            setQaOpen(false);
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && qa.classList.contains("is-open")) {
+            setQaOpen(false);
+            qaToggle.focus();
+        }
+    });
+})();

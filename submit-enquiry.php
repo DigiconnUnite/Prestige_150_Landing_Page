@@ -79,8 +79,8 @@ $message = field($lead, 'message');
 if ($name === '' || !preg_match('/^[0-9+\s().-]{8,20}$/', $phone)
     || strlen($phoneDigits) < 8
     || ($email !== '' && !preg_match('/^[^\s@]+@[^\s@]+\.[^\s@]+$/', $email))
-    || $interest === '' || ($lead['consent'] ?? null) !== true) {
-    fail(400, 'Required fields or consent are missing.');
+    || $interest === '') {
+    fail(400, 'Required fields are missing.');
 }
 
 // Apps Script matches these keys to the Sheet's row 1 headers, so send both letter cases.
@@ -95,8 +95,6 @@ $fields = [
     'Email' => $email,
     'Interest' => $interest,
     'Message' => $message,
-    'Consent' => 'Yes',
-    'Consent Recorded At' => gmdate('Y-m-d\TH:i:s\Z'),
     'Page URL' => field($lead, 'pageUrl', 1000),
     'Source' => field($lead, 'source', 120) ?: 'Tata Project website',
     'website' => '',

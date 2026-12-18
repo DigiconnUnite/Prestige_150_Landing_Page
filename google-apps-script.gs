@@ -52,9 +52,9 @@ function doPost(event) {
     if (
       !name || !/^[0-9+\s().-]{8,20}$/.test(phone) ||
       (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ||
-      !interest || fields.Consent !== "Yes"
+      !interest
     ) {
-      return jsonOutput_({ result: "error", error: "Required fields or consent are missing." });
+      return jsonOutput_({ result: "error", error: "Required fields are missing." });
     }
 
     const spreadsheet = SpreadsheetApp.openById(spreadsheetId);
@@ -82,8 +82,8 @@ function doPost(event) {
       "interest": interest,
       "interested in": interest,
       "message": message,
-      "consent": "Yes",
-      "consent recorded at": String(fields["Consent Recorded At"] || receivedAt),
+      "consent": "",
+      "consent recorded at": "",
       "source": String(fields.Source || "website"),
       "configuration": String(fields.Configuration || ""),
       "page url": String(fields["Page URL"] || "")
