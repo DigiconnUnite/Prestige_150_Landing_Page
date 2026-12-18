@@ -127,7 +127,7 @@ const bindForm = (f) => {
 
         if (!valid) {
             showStatus(
-                "Please enter your name, a valid mobile number, and select your interest.",
+                "Please enter your name, a valid mobile number and email, select your interest.",
                 "err",
             );
             return;
